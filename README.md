@@ -8,9 +8,12 @@
 
 ### 1. Visual Kiosk Dashboard
 - **Kanban Product Cards**: Displays product images, names, current **On-Hand Stock**, and **Unit of Measure (UoM)**.
-- **Role & Multi-Category Filtering**:
-  - **System Administrators**: View and produce all products across the database.
-  - **Production Staff**: View only products belonging to their assigned **Primary Production Category** and/or **Additional Production Categories** (including child categories).
+- **Per-User Activation**:
+  - Quick Production is enabled with the **Quick Production Active** checkbox on each user. It is **on by default for the administrator**.
+  - When the checkbox is off, the **Quick Production app and its menus are hidden** for that user, and any direct access is blocked with a clear message.
+- **Product Filtering**:
+  - **System Administrators** (when Quick Production is active): view and produce **all products**, regardless of categories or selected products.
+  - **Production Staff**: View the **union** of their **Production Category** (multi-select, including child categories) and their **Selected Products** (multi-select). With neither selected, the dashboard is empty.
 
 ### 2. Quick Production Wizard
 - **Touchscreen Quantity Keypad**: Increment production quantities effortlessly on tablets or kiosks using **`+1`**, **`+5`**, **`+10`**, **`+50`**, and **`Reset (1)`** buttons.
@@ -42,10 +45,11 @@ To configure which product categories a user can view and produce:
 1. Go to **Settings → Users & Companies → Users**.
 2. Open the user profile you wish to configure.
 3. Open the **Quick Production** tab.
-4. Configure one or both fields:
-   - **Primary Production Category**: The main product category for the operator (e.g., *Bakery*, *Pastry*, *Kitchen*).
-   - **Additional Production Categories**: Any extra product categories the operator is allowed to produce.
-   - *Note: Non-admin users without any assigned category will see an empty dashboard.*
+4. Configure the fields:
+   - **Quick Production Active**: Tick to enable the app for this user. It is ticked by default for the administrator. While unticked, the Quick Production app is hidden for the user.
+   - **Production Category** (multi-select): Product categories the operator may produce (child categories included), e.g. *Bakery*, *Pastry*, *Kitchen*.
+   - **Selected Products** (multi-select): Individual products the operator may produce, in addition to the selected categories.
+   - *Note: The dashboard shows the union of the Production Categories and the Selected Products. Non-admin users without either will see an empty dashboard.*
 
 ---
 
@@ -67,7 +71,7 @@ To configure which product categories a user can view and produce:
 
 ## Technical Details
 
-- **Odoo Version**: `20.0.2.0.0`
+- **Odoo Version**: `20.0.4.0.0`
 - **Technical Name**: `quick_production`
 - **Dependencies**: `mrp`, `stock`, `product`
 - **Odoo 20 Architecture**:
@@ -75,7 +79,7 @@ To configure which product categories a user can view and produce:
   - Uses Odoo 20 Material Symbols ligature icons (`edit`, `check`, `close`).
   - Uses `fields.Command` ORM syntax.
 - **Models**:
-  - `res.users` (extended with `production_category_id` and `production_category_ids`)
+  - `res.users` (extended with `quick_production_enabled`, `production_category_ids` and `production_product_ids`)
   - `product.product` (extended with `action_open_quick_production_wizard`)
   - `quick.production.wizard` & `quick.production.wizard.line` (`TransientModel`)
   - `quick.production.list` (`TransientModel`)

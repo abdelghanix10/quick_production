@@ -63,6 +63,7 @@ action = model.action_open_bulk_production()
     <menuitem id="menu_quick_production_bulk"
               name="Produce All"
               parent="menu_quick_production_root"
+              groups="quick_production.group_quick_production"
               action="action_open_bulk_production"
               sequence="2"/>
 

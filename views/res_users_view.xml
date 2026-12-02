@@ -8,8 +8,9 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Quick Production">
                     <group>
-                        <field name="production_category_id"/>
+                        <field name="quick_production_enabled"/>
                         <field name="production_category_ids" widget="many2many_tags"/>
+                        <field name="production_product_ids" widget="many2many_tags"/>
                     </group>
                 </page>
             </xpath>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Membership of this group only controls the visibility of the
+         Quick Production menus. It is kept in sync with the
+         'Quick Production Active' checkbox on res.users. -->
+    <record id="group_quick_production" model="res.groups">
+        <field name="name">Quick Production</field>
+        <field name="comment">Access to the Quick Production dashboard and pending production list.</field>
+    </record>
+</odoo>

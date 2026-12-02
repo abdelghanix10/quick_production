@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The administrator has Quick Production enabled by default. -->
+    <record id="base.user_admin" model="res.users">
+        <field name="quick_production_enabled" eval="True"/>
+    </record>
+</odoo>

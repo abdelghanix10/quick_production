@@ -46,15 +46,16 @@
         <field name="domain">[]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                No products found for your Production Category.
+                No products found for your Production Category or Selected Products.
             </p>
             <p>
-                Ask an administrator to assign your Production Category in User Settings.
+                Ask an administrator to enable Quick Production and assign your
+                Production Category or Selected Products in User Settings.
             </p>
         </field>
     </record>
 
-    <!-- Server Action to Filter Dashboard by User's Allowed Categories -->
+    <!-- Server Action to Filter Dashboard by User's Allowed Categories & Selected Products -->
     <record id="action_quick_production_dashboard_server" model="ir.actions.server">
         <field name="name">Quick Production Dashboard</field>
         <field name="model_id" ref="product.model_product_product"/>
@@ -62,14 +63,8 @@
         <field name="code">
 action = env.ref('quick_production.action_quick_production_dashboard_window').sudo().read()[0]
 action.pop('id', None)
-if env.user.has_group('base.group_system'):
-    action['domain'] = []
-else:
-    categ_ids = env.user._get_allowed_production_category_ids()
-    if categ_ids:
-        action['domain'] = [('categ_id', 'child_of', categ_ids)]
-    else:
-        action['domain'] = [('id', '=', False)]
+env.user._check_quick_production_enabled()
+action['domain'] = env.user._get_allowed_product_domain()
         </field>
     </record>
 
@@ -85,17 +80,20 @@ else:
     <menuitem id="menu_quick_production_root"
               name="Quick Production"
               sequence="10"
+              groups="quick_production.group_quick_production"
               web_icon="quick_production,static/description/icon.png"/>
 
     <menuitem id="menu_quick_production_dashboard"
               name="Dashboard"
               parent="menu_quick_production_root"
+              groups="quick_production.group_quick_production"
               action="action_quick_production_dashboard_server"
               sequence="1"/>
 
     <menuitem id="menu_quick_production_today"
               name="Today's Orders"
               parent="menu_quick_production_root"
+              groups="quick_production.group_quick_production"
               action="action_quick_production_today_mos"
               sequence="3"/>
 

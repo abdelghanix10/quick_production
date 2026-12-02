@@ -45,18 +45,11 @@ class QuickProductionList(models.TransientModel):
         """Refresh the current user's pending production rows and return the list action."""
         self.search([('create_uid', '=', self.env.uid)]).unlink()
 
-        if self.env.user.has_group('base.group_system'):
-            domain = [('state', 'not in', ['done', 'cancel'])]
-        else:
-            categ_ids = self.env.user._get_allowed_production_category_ids()
-            if not categ_ids:
-                domain = [('id', '=', False)]
-            else:
-                domain = [
-                    ('state', 'not in', ['done', 'cancel']),
-                    ('product_id.categ_id', 'child_of', categ_ids),
-                    ('user_id', '=', self.env.user.id),
-                ]
+        self.env.user._check_quick_production_enabled()
+        domain = [('state', 'not in', ['done', 'cancel'])]
+        domain += self.env.user._get_allowed_mo_domain()
+        if not self.env.user.has_group('base.group_system'):
+            domain += [('user_id', '=', self.env.user.id)]
 
         mos = self.env['mrp.production'].sudo().search(domain, order='date_start asc, id asc')
 
